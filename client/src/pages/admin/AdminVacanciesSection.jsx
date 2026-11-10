@@ -491,7 +491,7 @@ const AdminVacanciesSection = forwardRef(function AdminVacanciesSection({ hideTi
                                         return;
                                       }
                                       const namePart = user?.name?.split(' ')[0];
-                                      const adminName = (!namePart || namePart.toLowerCase() === 'admin') ? 'Kevin' : namePart;
+                                      const adminName = (!namePart || namePart.toLowerCase() === 'admin' || namePart.toLowerCase() === 'kevin') ? 'Tony' : namePart;
                                       const devName = u.name?.split(' ')[0] || 'there';
                                       const msg = `Congrats ${devName}. its me ${adminName} from sharemyapps. its a response of ${v.title} application. you have been selected for next steps of interview. hope still you looking job. need to check your availability tomorrow for next round online interview`;
                                       const phone = u.phone.replace(/\D/g, '');
