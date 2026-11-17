@@ -8,7 +8,7 @@ class VacancyRepository {
     return await Vacancy.find({
       createdBy: { $exists: true, $ne: null },
       listOnOpportunities: { $ne: false },
-    }).sort({ status: 1, createdAt: -1 }).limit(200).lean();
+    }).sort({ createdAt: -1 }).limit(200).lean();
   }
 
   async findActiveVacancyById(id) {

@@ -1237,6 +1237,11 @@ export default function Vacancies() {
                           {u.regNumber && <span className="ml-1.5 text-[10px] font-bold text-accent">{u.userType === 'client' ? 'C' : 'D'}{u.regNumber}</span>}
                         </p>
                       </div>
+                      {u.status === 'selected' && (
+                        <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                          <CheckCircle size={12} /> Selected
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>

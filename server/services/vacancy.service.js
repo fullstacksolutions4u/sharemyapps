@@ -8,7 +8,7 @@ class VacancyService {
       let shortlistedCount = 0;
       if (v.applicantStatus) {
         for (const status of Object.values(v.applicantStatus)) {
-          if (status === 'shortlisted') shortlistedCount++;
+          if (status === 'shortlisted' || status === 'selected') shortlistedCount++;
         }
       }
 
@@ -228,9 +228,11 @@ class VacancyService {
     const shortlisted = [];
     if (vacancy.applicantStatus && vacancy.interests) {
       for (const user of vacancy.interests) {
-        if (vacancy.applicantStatus[user._id.toString()] === 'shortlisted') {
+        const st = vacancy.applicantStatus[user._id.toString()];
+        if (st === 'shortlisted' || st === 'selected') {
           shortlisted.push({
             _id: user._id,
+            status: st,
             name: user.name,
             avatar: user.avatar,
             regNumber: user.regNumber,
