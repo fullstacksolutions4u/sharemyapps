@@ -14,9 +14,11 @@ const SKILL_PALETTES = [
   { bg: '#ECFDF5', border: '#A7F3D0', text: '#065F46' }, // emerald
 ];
 
-const skillColor = skill => SKILL_PALETTES[
-  Math.abs(skill.split('').reduce((acc, c) => acc * 31 + c.charCodeAt(0), 0)) % SKILL_PALETTES.length
-];
+const skillColor = skill => {
+  // `| 0` keeps the hash a 32-bit int; without it long strings overflow to Infinity → NaN index → undefined palette
+  const hash = String(skill).split('').reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) | 0, 0);
+  return SKILL_PALETTES[Math.abs(hash) % SKILL_PALETTES.length] || SKILL_PALETTES[0];
+};
 
 const toAbs = (url) =>
   !url ? '' : /^https?:\/\//i.test(url) ? url : `https://${url}`;
@@ -78,7 +80,7 @@ export default function DeveloperCard({ dev, stagger, hideContact = false, hideG
   const skills = [
     ...(Array.isArray(dev.mentorshipTech) ? dev.mentorshipTech : []),
     ...(Array.isArray(dev.resumeData?.skills) ? dev.resumeData.skills : []),
-  ].filter((v, i, a) => v && a.indexOf(v) === i); // dedupe
+  ].filter((v, i, a) => typeof v === 'string' && v.trim() && a.indexOf(v) === i); // strings only, dedupe
 
   const visibleSkills = skills.slice(0, 4);
   const extraCount = skills.length - visibleSkills.length;
