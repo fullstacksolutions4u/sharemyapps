@@ -9,7 +9,7 @@ const ROLES = [
   {
     key: 'developer',
     icon: Code2,
-    label: 'Professionals & Students',
+    label: 'Candidates',
     desc: [
       'Complete your profile & showcase your portfolio.',
       'Apply for top jobs and get discovered by recruiters.',

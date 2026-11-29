@@ -139,7 +139,9 @@ export default function Feed() {
         }
         if (oppRes.data) {
           const rawOpps = Array.isArray(oppRes.data) ? oppRes.data : oppRes.data.data || [];
-          setOpportunities(rawOpps.filter(job => job.status === 'active'));
+          const active = rawOpps.filter(job => job.status === 'active');
+          const closed = rawOpps.filter(job => job.status === 'closed');
+          setOpportunities([...active, ...closed]);
         }
       } catch (err) {
         console.error('Failed to load feed', err);
@@ -199,30 +201,37 @@ export default function Feed() {
             <div className="shrink-0 border-b border-black/5 bg-[#008b74]/5 px-4 py-4 rounded-t-xl flex flex-col items-center justify-center text-center">
               <Briefcase size={20} className="text-[#008b74] mb-1" />
               <h2 className="text-sm font-bold text-[#008b74] uppercase tracking-wide">
-                Active Opportunities
+                Opportunities
               </h2>
             </div>
 
             <div className="overflow-y-auto custom-scrollbar px-3 pt-3 pb-3 flex-1 flex flex-col gap-2.5">
               {opportunities.length === 0 ? (
                 <div className="py-6 flex flex-col items-center justify-center text-slate-400 bg-[#fbfcfa] rounded-2xl border border-gray-100/60 shadow-sm">
-                  <p className="text-xs font-medium">No active opportunities</p>
+                  <p className="text-xs font-medium">No opportunities yet</p>
                 </div>
               ) : (
-                opportunities.map(job => (
+                opportunities.map(job => {
+                  const isClosed = job.status === 'closed';
+                  return (
                   <Link 
                     key={job._id} 
                     to="/vacancies" 
-                    className="shrink-0 bg-white/80 backdrop-blur-sm border border-gray-100 p-3 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col group relative overflow-hidden"
+                    className={`shrink-0 bg-white/80 backdrop-blur-sm border border-gray-100 p-3 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col group relative overflow-hidden ${isClosed ? 'opacity-60' : ''}`}
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#008b74]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <span className="text-[13px] font-bold text-slate-800 line-clamp-2 leading-tight tracking-wide drop-shadow-sm group-hover:text-[#008b74] transition-colors">{job.title}</span>
                     <div className="flex items-center justify-between mt-2 text-[10px] font-semibold text-gray-500">
                       <span className="flex items-center gap-1"><MapPin size={10} /> {job.location || 'Remote'}</span>
-                      <span className="flex items-center gap-1 text-[#008b74]">Apply Now &rarr;</span>
+                      {isClosed ? (
+                        <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 uppercase tracking-wide">Closed</span>
+                      ) : (
+                        <span className="flex items-center gap-1 text-[#008b74]">Apply Now &rarr;</span>
+                      )}
                     </div>
                   </Link>
-                ))
+                  );
+                })
               )}
             </div>
             
