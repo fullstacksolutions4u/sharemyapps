@@ -100,13 +100,19 @@ class AuthService {
     if (hrName !== undefined) user.hrName = sanitizeText(hrName);
     if (requirements !== undefined) user.requirements = sanitizeRichText(requirements);
     if (freelanceAvailable !== undefined) {
-      user.freelanceAvailable = Boolean(freelanceAvailable);
-      if (user.freelanceAvailable) user.freelanceUnlocked = true;
+      const enable = Boolean(freelanceAvailable);
+      if (enable && !user.freelanceAvailable && !user.hasOpportunityAccess('freelance')) {
+        const err = new Error('Unlock freelance listing to enable freelance availability.'); err.status = 402; throw err;
+      }
+      user.freelanceAvailable = enable;
     }
     if (freelanceRate !== undefined) user.freelanceRate = freelanceRate === '' || freelanceRate === null ? null : Number(freelanceRate);
     if (mentorshipAvailable !== undefined) {
-      user.mentorshipAvailable = Boolean(mentorshipAvailable);
-      if (user.mentorshipAvailable) user.mentorshipUnlocked = true;
+      const enable = Boolean(mentorshipAvailable);
+      if (enable && !user.mentorshipAvailable && !user.hasOpportunityAccess('mentorship')) {
+        const err = new Error('Unlock mentorship listing to enable mentorship availability.'); err.status = 402; throw err;
+      }
+      user.mentorshipAvailable = enable;
     }
     if (mentorshipRate !== undefined) user.mentorshipRate = mentorshipRate === '' || mentorshipRate === null ? null : Number(mentorshipRate);
     if (mentorshipTech !== undefined) user.mentorshipTech = sanitizeTextArray(Array.isArray(mentorshipTech) ? mentorshipTech : [mentorshipTech]);

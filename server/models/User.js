@@ -124,12 +124,22 @@ userSchema.methods.comparePassword = function (candidate) {
   return bcrypt.compare(candidate, this.password);
 };
 
-userSchema.methods.toPublicJSON = function () {
-  const CUTOFF_DATE = new Date('2026-09-26T15:00:00Z');
-  const isExistingRegisteredUser = this.createdAt && new Date(this.createdAt) < CUTOFF_DATE;
+// Users registered before the paywall launched keep free access to opportunity listings.
+const OPPORTUNITY_PAYWALL_CUTOFF = new Date('2026-09-26T15:00:00Z');
 
-  const freelanceUnlocked = !!(this.freelanceUnlocked || this.freelanceAvailable || (this.freelanceRate !== null && this.freelanceRate !== undefined && this.freelanceRate > 0) || isExistingRegisteredUser);
-  const mentorshipUnlocked = !!(this.mentorshipUnlocked || this.mentorshipAvailable || (this.mentorshipRate !== null && this.mentorshipRate !== undefined && this.mentorshipRate > 0) || isExistingRegisteredUser);
+userSchema.methods.isGrandfatheredForOpportunities = function () {
+  return !!(this.createdAt && new Date(this.createdAt) < OPPORTUNITY_PAYWALL_CUTOFF);
+};
+
+userSchema.methods.hasOpportunityAccess = function (type) {
+  if (type === 'freelance') return !!this.freelanceUnlocked || this.isGrandfatheredForOpportunities();
+  if (type === 'mentorship') return !!this.mentorshipUnlocked || this.isGrandfatheredForOpportunities();
+  return false;
+};
+
+userSchema.methods.toPublicJSON = function () {
+  const freelanceUnlocked = this.hasOpportunityAccess('freelance');
+  const mentorshipUnlocked = this.hasOpportunityAccess('mentorship');
 
   return {
     _id: this._id,

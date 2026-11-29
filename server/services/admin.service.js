@@ -153,12 +153,15 @@ class AdminService {
       }
 
       if (search) {
+        const safe = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         match.$or = [
-          { name: { $regex: search, $options: 'i' } },
-          { email: { $regex: search, $options: 'i' } },
-          { regNumber: { $regex: search, $options: 'i' } },
-          { phone: { $regex: search, $options: 'i' } },
+          { name: { $regex: safe, $options: 'i' } },
+          { email: { $regex: safe, $options: 'i' } },
+          { phone: { $regex: safe, $options: 'i' } },
         ];
+        // regNumber is numeric — match exactly when the search looks like "123", "#123" or "D123"
+        const regMatch = search.match(/^(?:#|d)?\s*(\d+)$/i);
+        if (regMatch) match.$or.push({ regNumber: Number(regMatch[1]) });
       }
 
       if (filterPlaceholderCv) {
