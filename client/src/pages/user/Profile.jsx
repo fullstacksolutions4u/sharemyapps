@@ -646,7 +646,7 @@ export default function Profile() {
                 animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, scale: 0.96, y: 12, filter: 'blur(8px)' }}
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 min-h-35 rounded-2xl border border-red-100/80 bg-gradient-to-b from-[#F7F5F2] to-[#F3EDEA] px-4 py-4 flex flex-col items-center justify-center text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
+                className="absolute inset-0 min-h-35 rounded-2xl border border-red-100/80 bg-linear-to-b from-[#F7F5F2] to-[#F3EDEA] px-4 py-4 flex flex-col items-center justify-center text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
               >
                 <div className="flex flex-col items-center gap-3 w-full max-w-55">
                   <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center shrink-0">
@@ -751,7 +751,7 @@ export default function Profile() {
                           const iso = Array.from(selected.flag).map(char => String.fromCharCode(char.codePointAt(0) - 127397)).join('').toLowerCase();
                           return (
                             <div className="flex items-center gap-1.5 px-3 py-2.5 pointer-events-none">
-                              <img src={`https://flagcdn.com/w20/${iso}.png`} alt={selected.name} className="w-5 h-[14px] object-cover rounded-[2px] shadow-sm" />
+                              <img src={`https://flagcdn.com/w20/${iso}.png`} alt={selected.name} className="w-5 h-3.5 object-cover rounded-xs shadow-sm" />
                               <span className="text-sm font-medium text-text">{selected.code}</span>
                               <ChevronDown size={14} className="text-muted" />
                             </div>
