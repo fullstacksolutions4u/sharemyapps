@@ -646,14 +646,14 @@ export default function Profile() {
                 animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, scale: 0.96, y: 12, filter: 'blur(8px)' }}
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 min-h-[140px] rounded-2xl border border-red-100/80 bg-gradient-to-b from-[#F7F5F2] to-[#F3EDEA] px-4 py-4 flex flex-col items-center justify-center text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
+                className="absolute inset-0 min-h-35 rounded-2xl border border-red-100/80 bg-gradient-to-b from-[#F7F5F2] to-[#F3EDEA] px-4 py-4 flex flex-col items-center justify-center text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
               >
-                <div className="flex flex-col items-center gap-3 w-full max-w-[220px]">
+                <div className="flex flex-col items-center gap-3 w-full max-w-55">
                   <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center shrink-0">
                     <AlertTriangle size={16} className="text-red-400" />
                   </div>
                   <div className="min-w-0 w-full">
-                    <p className="text-[12px] font-semibold text-[#6B7280] tracking-wide">
+                    <p className="text-[12px] font-semibold text-muted tracking-wide">
                       Danger zone
                     </p>
                     <p className="text-[11px] text-[#9CA3AF] leading-relaxed mt-1">
@@ -753,7 +753,7 @@ export default function Profile() {
                             <div className="flex items-center gap-1.5 px-3 py-2.5 pointer-events-none">
                               <img src={`https://flagcdn.com/w20/${iso}.png`} alt={selected.name} className="w-5 h-[14px] object-cover rounded-[2px] shadow-sm" />
                               <span className="text-sm font-medium text-text">{selected.code}</span>
-                              <ChevronDown size={14} className="text-[#6B7280]" />
+                              <ChevronDown size={14} className="text-muted" />
                             </div>
                           );
                         })()}
@@ -1522,7 +1522,7 @@ export default function Profile() {
             </div>
 
             <div className="py-5 space-y-4">
-              <div className="p-4 bg-gradient-to-br from-teal-50/50 via-emerald-50/30 to-slate-50 rounded-2xl border border-teal-100/80 shadow-2xs space-y-3">
+              <div className="p-4 bg-linear-to-br from-teal-50/50 via-emerald-50/30 to-slate-50 rounded-2xl border border-teal-100/80 shadow-2xs space-y-3">
                 <p className="text-xs text-slate-600 leading-relaxed font-normal">
                   {paymentModalType === 'freelance'
                     ? 'Add freelance services badge to your profile to get discovered by clients and unlock freelance project opportunities.'

@@ -102,7 +102,7 @@ export default function SelectRole() {
                 key={key}
                 type="button"
                 onClick={() => setSelected(key)}
-                className={`w-full min-h-[280px] flex flex-col items-center justify-between text-center p-6 sm:p-7 rounded-3xl border-2 transition-all duration-300 cursor-pointer ${
+                className={`w-full min-h-70 flex flex-col items-center justify-between text-center p-6 sm:p-7 rounded-3xl border-2 transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? `${border} ${bg} ${ring} shadow-lg scale-[1.02]`
                     : 'border-border bg-white hover:border-[#3B5973]/40 hover:shadow-md hover:scale-[1.01]'
